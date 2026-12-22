@@ -2,7 +2,7 @@
 
 TextLo is a sleek, real-time collaborative text and code playground. Built for developers and teams who need to share snippets, ideas, or collaborative notes instantly, TextLo allows anyone to create a playground just by typing a URL.
 
-**Live Demo**: [text-lo.onrender.com](https://text-lo.onrender.com/)
+**Live Demo**: [textlo.onrender.com](https://textlo.onrender.com/)
 
 ![TextLo Banner](public/images/banner.png)
 
