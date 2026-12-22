@@ -31,7 +31,7 @@
           <h1>Share Text <span>Instantly</span></h1>
           <p>A real-time text playground for developers. Write, edit & share code snippets, notes, or any content via simple URLs.</p>
           <div class="hero-buttons">
-            <a href="/start" class="btn btn-cta">
+            <a href="/start" onclick="openSlugModal(event)" class="btn btn-cta">
               Start Creating
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <polygon points="5 3 19 12 5 21 5 3"/>
@@ -151,7 +151,7 @@
             <li>Auto-delete after 1 month</li>
             <li>All content public</li>
           </ul>
-          <a href="/start" class="btn btn-outline" style="width:100%;justify-content:center;">Get Started</a>
+          <a href="/start" onclick="openSlugModal(event)" class="btn btn-outline" style="width:100%;justify-content:center;">Get Started</a>
         </div>
         <div class="pricing-card featured">
           <h3>Pro</h3>
@@ -173,6 +173,24 @@
       <h3>Coming Soon!</h3>
       <p>This feature is under implementation. It will be available soon. For now, enjoy the free plan!</p>
       <button onclick="closeModal()" class="btn btn-primary">Got it</button>
+    </div>
+  </div>
+
+  <div id="slugModal" class="modal-overlay">
+    <div class="modal">
+      <h3>Open Playground</h3>
+      <p>Enter a slug to create or jump into a playground.</p>
+      <form id="slugForm" novalidate>
+        <div class="slug-input-group">
+          <span class="slug-prefix">/</span>
+          <input id="slugInput" type="text" placeholder="my-cool-code" autocomplete="off" />
+        </div>
+        <div id="slugError" class="slug-error"></div>
+        <div class="modal-actions">
+          <button type="button" onclick="closeSlugModal()" class="btn btn-outline">Cancel</button>
+          <button type="submit" class="btn btn-cta">Go</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -203,6 +221,52 @@
       if (e.target.classList.contains('modal-overlay')) {
         closeModal();
       }
+    });
+
+    const RESERVED_SLUGS = new Set(['login', 'register', 'start', 'dashboard', 'health', 'api', 'js', 'css', 'images', 'pages', 'socket.io']);
+    const slugModal = document.getElementById('slugModal');
+    const slugInput = document.getElementById('slugInput');
+    const slugError = document.getElementById('slugError');
+
+    function openSlugModal(e) {
+      e.preventDefault();
+      slugError.textContent = '';
+      slugModal.classList.add('show');
+      setTimeout(() => slugInput.focus(), 50);
+    }
+
+    function closeSlugModal() {
+      slugModal.classList.remove('show');
+    }
+
+    slugModal.addEventListener('click', (e) => {
+      if (e.target.classList.contains('modal-overlay')) {
+        closeSlugModal();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && slugModal.classList.contains('show')) {
+        closeSlugModal();
+      }
+    });
+
+    document.getElementById('slugForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const raw = slugInput.value.trim();
+      if (!raw) {
+        slugError.textContent = 'Please enter a slug.';
+        return;
+      }
+      if (!/^[a-zA-Z0-9_-]+$/.test(raw)) {
+        slugError.textContent = 'Use only letters, numbers, hyphens, or underscores.';
+        return;
+      }
+      if (RESERVED_SLUGS.has(raw.toLowerCase())) {
+        slugError.textContent = 'That slug is reserved. Please choose another.';
+        return;
+      }
+      window.location.href = `/${encodeURIComponent(raw)}`;
     });
     window.addEventListener('scroll', () => {
       const nav = document.querySelector('nav');
