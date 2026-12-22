@@ -41,23 +41,88 @@
           </div>
         </div>
         <div class="hero-visual">
-          <div class="editor-preview">
-            <div class="editor-header">
-              <span class="editor-dot red"></span>
-              <span class="editor-dot yellow"></span>
-              <span class="editor-dot green"></span>
+          <div class="hero-stageshow" id="stageshow">
+            <div class="laptop-wrapper">
+              <div class="laptop-lid">
+                <div class="laptop-camera"></div>
+                <div class="laptop-screen">
+                  <div class="browser-chrome">
+                    <div class="browser-dots">
+                      <span class="editor-dot red"></span>
+                      <span class="editor-dot yellow"></span>
+                      <span class="editor-dot green"></span>
+                    </div>
+                    <div class="browser-url">
+                      <span class="url-lock">🔒</span>
+                      <span id="stageUrlText">textlo.onrender.com/start</span>
+                    </div>
+                    <span class="browser-status" id="stageStatusPill">Step 1 of 3</span>
+                  </div>
+
+                  <div class="laptop-viewport">
+                    <!-- Stage 1: Pick Any URL -->
+                    <div class="stage-panel active" data-panel="0">
+                      <div class="demo-center-card">
+                        <div class="demo-mini-label">Type any slug to start instantly</div>
+                        <div class="demo-slug-box">
+                          <span class="demo-slug-domain">textlo.onrender.com/</span>
+                          <span class="demo-slug-typed" id="stage1Typed"></span><span class="cursor"></span>
+                        </div>
+                        <div class="demo-flow-row">
+                          <span class="demo-pill">✓ No login needed</span>
+                          <span class="demo-arrow">→</span>
+                          <span class="demo-pill green">✓ Instant room</span>
+                        </div>
+                        <button type="button" onclick="openSlugModal(event)" class="btn btn-cta demo-try-btn">
+                          Try Your Own Slug →
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- Stage 2: Write & Save -->
+                    <div class="stage-panel" data-panel="1">
+                      <div class="demo-editor-toolbar">
+                        <div class="demo-tabs">
+                          <span class="demo-tab active">team-notes</span>
+                          <span class="demo-lang-pill">Plain Text</span>
+                        </div>
+                        <span class="demo-saved-pill" id="stage2SavedPill">● Auto-saved</span>
+                      </div>
+                      <div class="demo-code-area" id="stage2Lines"></div>
+                    </div>
+
+                    <!-- Stage 3: Share & Collaborate -->
+                    <div class="stage-panel" data-panel="2">
+                      <div class="demo-editor-toolbar">
+                        <div class="demo-collabs">
+                          <span class="collab-avatar you">You</span>
+                          <span class="collab-avatar peer">Alex</span>
+                          <span class="collab-typing" id="stage3TypingLabel">Alex is typing...</span>
+                        </div>
+                        <span class="demo-share-pill">🔗 Link Copied!</span>
+                      </div>
+                      <div class="demo-code-area" id="stage3Lines"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="laptop-base">
+                <div class="laptop-notch"></div>
+              </div>
             </div>
-            <div class="editor-content">
-              <div class="editor-line"><span class="editor-line-num">1</span><span style="color:#818CFF;">// Share any content instantly</span></div>
-              <div class="editor-line"><span class="editor-line-num">2</span><span style="color:#FBBF24;">const</span> text = {</div>
-              <div class="editor-line"><span class="editor-line-num">3</span>&nbsp;&nbsp;url: <span style="color:#4ADE80;">"textlo.app/abc"</span>,</div>
-              <div class="editor-line"><span class="editor-line-num">4</span>&nbsp;&nbsp;share: <span style="color:#4ADEFA;">true</span>,</div>
-              <div class="editor-line"><span class="editor-line-num">5</span>&nbsp;&nbsp;collab: <span style="color:#4ADE80;">true</span></div>
-              <div class="editor-line"><span class="editor-line-num">6</span><span style="color:#FBBF24;">};</span></div>
-              <div class="editor-line"><span class="editor-line-num">7</span></div>
-              <div class="editor-line"><span class="editor-line-num">8</span><span style="color:#FBBF24;">async function</span> share(url) {</div>
-              <div class="editor-line"><span class="editor-line-num">9</span>&nbsp;&nbsp;<span style="color:#FCD34D;">await</span> socket.emit(<span style="color:#4ADE80;">'share'</span>, url);<span class="cursor"></span></div>
-              <div class="editor-line"><span class="editor-line-num">10</span><span style="color:#FBBF24;">}</span></div>
+
+            <div class="hero-step-pills">
+              <button type="button" class="hero-step-pill active" data-stage="0">
+                <span class="pill-num">01</span> Pick URL
+              </button>
+              <span class="step-arrow" aria-hidden="true">→</span>
+              <button type="button" class="hero-step-pill" data-stage="1">
+                <span class="pill-num">02</span> Write &amp; Save
+              </button>
+              <span class="step-arrow" aria-hidden="true">→</span>
+              <button type="button" class="hero-step-pill" data-stage="2">
+                <span class="pill-num">03</span> Live Share
+              </button>
             </div>
           </div>
         </div>
@@ -268,6 +333,191 @@
       }
       window.location.href = `/${encodeURIComponent(raw)}`;
     });
+
+    // Interactive Laptop Stage Show with Typewriter Animation
+    (() => {
+      const stageshow = document.getElementById('stageshow');
+      const steps = Array.from(document.querySelectorAll('.hero-step-pill'));
+      const panels = Array.from(document.querySelectorAll('.stage-panel'));
+      const urlText = document.getElementById('stageUrlText');
+      const statusPill = document.getElementById('stageStatusPill');
+
+      const stage1Typed = document.getElementById('stage1Typed');
+      const stage2Lines = document.getElementById('stage2Lines');
+      const stage2SavedPill = document.getElementById('stage2SavedPill');
+      const stage3Lines = document.getElementById('stage3Lines');
+      const stage3TypingLabel = document.getElementById('stage3TypingLabel');
+
+      const stageMeta = [
+        { url: 'textlo.onrender.com/start', status: 'Step 1 of 3' },
+        { url: 'textlo.onrender.com/team-notes', status: 'Saved' },
+        { url: 'textlo.onrender.com/team-notes', status: '● 2 Online' }
+      ];
+
+      let currentStage = 0;
+      let stageTimer = null;
+      let typingTimers = [];
+
+      function clearTyping() {
+        typingTimers.forEach((id) => clearTimeout(id));
+        typingTimers = [];
+      }
+
+      function typeText(el, text, speed, onDone) {
+        let i = 0;
+        el.textContent = '';
+        function tick() {
+          if (i < text.length) {
+            el.textContent += text[i++];
+            typingTimers.push(setTimeout(tick, speed));
+          } else if (onDone) {
+            onDone();
+          }
+        }
+        tick();
+      }
+
+      function createEditorLine(num, isPeerLine) {
+        const line = document.createElement('div');
+        line.className = 'editor-line' + (isPeerLine ? ' demo-peer-line' : '');
+        const numSpan = document.createElement('span');
+        numSpan.className = 'editor-line-num';
+        numSpan.textContent = String(num);
+        const textSpan = document.createElement('span');
+        line.appendChild(numSpan);
+        line.appendChild(textSpan);
+        return { line, textSpan };
+      }
+
+      function typeLines(container, lines, speed, onDone) {
+        container.innerHTML = '';
+        const cursor = document.createElement('span');
+        cursor.className = 'cursor';
+        let lineIdx = 0;
+
+        function nextLine() {
+          if (lineIdx >= lines.length) {
+            if (onDone) onDone();
+            return;
+          }
+          const { text, color, tag, peer } = lines[lineIdx];
+          const { line, textSpan } = createEditorLine(lineIdx + 1, peer);
+          if (color) textSpan.style.color = color;
+          line.appendChild(cursor);
+          container.appendChild(line);
+
+          typeText(textSpan, text, speed, () => {
+            if (tag) {
+              const badge = document.createElement('span');
+              badge.className = 'peer-cursor-tag' + (peer ? ' peer' : '');
+              badge.textContent = tag;
+              line.insertBefore(badge, cursor);
+            }
+            lineIdx++;
+            typingTimers.push(setTimeout(nextLine, 140));
+          });
+        }
+        nextLine();
+      }
+
+      function playStageAnimation(index) {
+        clearTyping();
+
+        if (index === 0) {
+          stage1Typed.textContent = '';
+          typingTimers.push(setTimeout(() => {
+            typeText(stage1Typed, 'team-notes', 85);
+          }, 220));
+        } else if (index === 1) {
+          stage2SavedPill.textContent = '● Typing...';
+          typeLines(stage2Lines, [
+            { text: 'Quick Team Standup Notes', color: '#FBBF24' },
+            { text: '- Update landing page demo' },
+            { text: '- Share link: /team-notes', color: '#4ADE80' },
+            { text: '- Ready for review!' }
+          ], 26, () => {
+            stage2SavedPill.textContent = '● Auto-saved';
+          });
+        } else if (index === 2) {
+          stage3Lines.innerHTML = '';
+          const staticLines = [
+            { text: 'Quick Team Standup Notes', color: '#FBBF24' },
+            { text: '- Update landing page demo' },
+            { text: '- Share link: /team-notes', color: '#4ADE80', tag: 'You' }
+          ];
+          staticLines.forEach((item, idx) => {
+            const { line, textSpan } = createEditorLine(idx + 1, false);
+            if (item.color) textSpan.style.color = item.color;
+            textSpan.textContent = item.text;
+            if (item.tag) {
+              const badge = document.createElement('span');
+              badge.className = 'peer-cursor-tag';
+              badge.textContent = item.tag;
+              line.appendChild(badge);
+            }
+            stage3Lines.appendChild(line);
+          });
+
+          const { line: peerLine, textSpan: peerText } = createEditorLine(4, true);
+          const cursor = document.createElement('span');
+          cursor.className = 'cursor';
+          const peerBadge = document.createElement('span');
+          peerBadge.className = 'peer-cursor-tag peer';
+          peerBadge.textContent = 'Alex';
+          peerLine.appendChild(peerBadge);
+          peerLine.appendChild(cursor);
+          stage3Lines.appendChild(peerLine);
+
+          stage3TypingLabel.textContent = 'Alex is typing...';
+          typingTimers.push(setTimeout(() => {
+            typeText(peerText, '- Looks great! Joining now :)', 42, () => {
+              stage3TypingLabel.textContent = 'Synced just now';
+            });
+          }, 250));
+        }
+      }
+
+      function setStage(index) {
+        currentStage = index;
+        steps.forEach((step, i) => {
+          step.classList.toggle('active', i === index);
+        });
+        panels.forEach((panel, i) => {
+          panel.classList.toggle('active', i === index);
+        });
+        urlText.textContent = stageMeta[index].url;
+        statusPill.textContent = stageMeta[index].status;
+        statusPill.classList.toggle('live', index === 2);
+        playStageAnimation(index);
+      }
+
+      function startAutoPlay() {
+        stopAutoPlay();
+        stageTimer = setInterval(() => {
+          setStage((currentStage + 1) % steps.length);
+        }, 4200);
+      }
+
+      function stopAutoPlay() {
+        if (stageTimer) {
+          clearInterval(stageTimer);
+          stageTimer = null;
+        }
+      }
+
+      steps.forEach((step, i) => {
+        step.addEventListener('click', () => {
+          setStage(i);
+          startAutoPlay();
+        });
+      });
+
+      stageshow.addEventListener('mouseenter', stopAutoPlay);
+      stageshow.addEventListener('mouseleave', startAutoPlay);
+
+      setStage(0);
+      startAutoPlay();
+    })();
     window.addEventListener('scroll', () => {
       const nav = document.querySelector('nav');
       if (window.scrollY > 20) {
