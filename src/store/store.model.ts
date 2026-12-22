@@ -3,6 +3,7 @@ import mongoose, { model } from "mongoose";
 export interface IStore {
   slug: string;
   content?: string;
+  language?: string;
   createdAt: Date;
   updatedAt?: Date;
 }
@@ -13,6 +14,10 @@ const storeSchema = new mongoose.Schema<IStore>({
     required: true
   },
   content: {
+    type: String,
+    default: "",
+  },
+  language: {
     type: String,
     default: "",
   },

@@ -26,6 +26,7 @@ setInterval(() => {
 let isRemoteUpdate = false;
 let editor;
 let pendingContent = null;
+let pendingLanguage = null;
 let currentLanguage = '';
 
 // Debounce to reduce excessive socket traffic
@@ -69,6 +70,31 @@ function applyRemoteContent(msg) {
 // Listen for updates from other users
 socket.on("receive-message", (msg) => {
   applyRemoteContent(msg);
+});
+
+function applyRemoteLanguage(lang) {
+  const normalized = lang || '';
+  currentLanguage = normalized;
+
+  const currentLangEl = document.getElementById('current-lang');
+  const matchingOption = document.querySelector(`.language-option[data-lang="${normalized}"]`);
+  if (currentLangEl) {
+    currentLangEl.textContent = matchingOption ? matchingOption.textContent : 'Plain Text';
+  }
+
+  if (!editor) {
+    pendingLanguage = normalized;
+    return;
+  }
+
+  const model = editor.getModel();
+  if (model) {
+    monaco.editor.setModelLanguage(model, normalized || 'plaintext');
+  }
+}
+
+socket.on("receive-language", (lang) => {
+  applyRemoteLanguage(lang);
 });
 
 
@@ -122,6 +148,10 @@ require(['vs/editor/editor.main'], function () {
   if (pendingContent) {
     applyRemoteContent(pendingContent);
   }
+  if (pendingLanguage !== null) {
+    applyRemoteLanguage(pendingLanguage);
+    pendingLanguage = null;
+  }
 
   const debouncedSendMessage = debounce(sendMessage, 2000);
 
@@ -161,18 +191,10 @@ if (langBtn && langDropdown) {
   langOptions.forEach(option => {
     option.addEventListener('click', () => {
 
-      const lang = option.dataset.lang;
-      currentLanguage = lang;
-
-      currentLangSpan.textContent = option.textContent;
+      const lang = option.dataset.lang || '';
+      applyRemoteLanguage(lang);
       langDropdown.classList.remove('show');
-
-      if (editor) {
-        const model = editor.getModel();
-        if (model) {
-          monaco.editor.setModelLanguage(model, lang || 'plaintext');
-        }
-      }
+      socket.emit("change-language", { slug, language: lang });
     });
   });
 }

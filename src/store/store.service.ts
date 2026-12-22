@@ -26,9 +26,26 @@ const updateStoreContent = async (slug: string, content: string) => {
   return store;
 }
 
+const updateStoreLanguage = async (slug: string, language: string) => {
+  const store = await Store.findOneAndUpdate(
+    { slug },
+    { language },
+    { returnDocument: 'after', upsert: true }
+  );
+  return store;
+}
+
 const getStoreContent = async (slug: string): Promise<string> => {
   const store = await Store.findOne({ slug }).select("content").lean();
   return store?.content || "";
 }
 
-export { isSlugExist, createSlug, updateStoreContent, getStoreContent };
+const getStoreData = async (slug: string): Promise<{ content: string; language: string }> => {
+  const store = await Store.findOne({ slug }).select("content language").lean();
+  return {
+    content: store?.content || "",
+    language: store?.language || "",
+  };
+}
+
+export { isSlugExist, createSlug, updateStoreContent, updateStoreLanguage, getStoreContent, getStoreData };
