@@ -7,60 +7,37 @@
   <title>TextLo | <%= slug %>
   </title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-    rel="stylesheet">
+  <script src="/js/theme.js"></script>
+  <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/css/playground.css">
 </head>
-
 <body>
-  <header class="playground-header">
-    <div class="header-left">
-      <a href="/" class="logo">
-        <img src="/favicon.svg" alt="TextLo Logo" width="20" height="20">
-        Text<span>Lo</span>
-      </a>
-      <span class="divider">/</span>
-      <span class="slug"><%= slug %></span>
-    </div>
-    <div class="header-right">
-      <div class="language-selector">
-        <button id="lang-btn" class="language-btn">
-          <span id="current-lang">Plain Text</span>
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <polyline points="6 9 12 15 18 9"/>
-          </svg>
-        </button>
-        <div id="lang-dropdown" class="language-dropdown">
-          <div class="language-option" data-lang="">Plain Text</div>
-          <div class="language-option" data-lang="javascript">JavaScript</div>
-          <div class="language-option" data-lang="typescript">TypeScript</div>
-          <div class="language-option" data-lang="python">Python</div>
-          <div class="language-option" data-lang="html">HTML</div>
-          <div class="language-option" data-lang="css">CSS</div>
-          <div class="language-option" data-lang="json">JSON</div>
-          <div class="language-option" data-lang="markdown">Markdown</div>
-        </div>
-      </div>
-      <button class="btn btn-outline">Sign In</button>
-    </div>
+  <header>
+    <a href="/" class="logo"><img src="/favicon.svg" alt="">TextLo</a>
+    <span class="slug" title="<%= slug %>"><%= slug %></span>
+    <select id="language" aria-label="Editor language">
+      <option value="">Plain Text</option>
+      <option value="javascript">JavaScript</option>
+      <option value="typescript">TypeScript</option>
+      <option value="python">Python</option>
+      <option value="html">HTML</option>
+      <option value="css">CSS</option>
+      <option value="json">JSON</option>
+      <option value="markdown">Markdown</option>
+    </select>
+    <span id="status" role="status" title="Connecting…">Connecting…</span>
+    <div id="navAuth"></div>
+    <button type="button" class="theme-toggle" aria-label="Toggle theme"></button>
+    <button class="btn btn-primary" id="share" title="Copy link">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></svg>
+      <span aria-live="polite">Copy link</span>
+    </button>
   </header>
-
-  <div id="container" oncontextmenu="return false;"></div>
-
-  <div id="loader" class="editor-loader">
-    <div class="spinner"></div>
-    <span class="loader-text">Loading editor...</span>
-  </div>
-
-  <script src="/socket.io/socket.io.js"></script>
-  <script src="https://unpkg.com/monaco-editor@latest/min/vs/loader.js"></script>
-  <script>
-    const slug = "<%= slug %>";
-  </script>
-  <script src="/js/playground.js"></script>
+  <main id="container"></main>
+  <div id="loader" role="status">Loading editor…</div>
+  <script type="module" src="/js/auth.js"></script>
+  <script defer src="/socket.io/socket.io.js"></script>
+  <script defer src="https://unpkg.com/monaco-editor@latest/min/vs/loader.js"></script>
+  <script defer src="/js/playground.js"></script>
 </body>
-
 </html>

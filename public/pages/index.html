@@ -6,135 +6,79 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TextLo — Share Text Instantly</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <script src="/js/theme.js"></script>
   <link rel="stylesheet" href="/css/style.css">
 </head>
 
 <body>
-  <nav>
-    <div class="container">
-      <a href="/" class="logo">
-        <img src="/favicon.svg" alt="TextLo Logo" width="28" height="28" style="border-radius: 6px;">
-        Text<span>Lo</span>
-      </a>
-      <div class="nav-links">
-        <a href="#features">Features</a>
-        <a href="#pricing">Pricing</a>
-        <div id="navAuth"></div>
-      </div>
+  <nav class="container">
+    <a href="/" class="logo"><img src="/favicon.svg" alt="">TextLo</a>
+    <div class="links">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+    </div>
+    <div class="actions">
+      <button type="button" class="theme-toggle" aria-label="Toggle theme"></button>
+      <div id="navAuth"></div>
+      <a href="#slugInput" data-create class="btn dark">Get started <svg viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
     </div>
   </nav>
-
-  <section class="hero">
-    <div class="container">
-      <div class="hero-content">
-        <div class="hero-text">
-          <h1>Share Text <span>Instantly</span></h1>
-          <p>A real-time text playground for developers. Write, edit & share code snippets, notes, or any content via simple URLs.</p>
-          <div class="hero-buttons">
-            <a href="/start" onclick="openSlugModal(event)" class="btn btn-cta">
-              Start Creating
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polygon points="5 3 19 12 5 21 5 3"/>
-              </svg>
-            </a>
-            <a href="#features" class="btn btn-outline">Learn More</a>
-          </div>
+  <main>
+    <section class="hero">
+      <div class="container split">
+        <div class="intro">
+          <h1>Share text.<br><span class="highlight">Instantly.<svg viewBox="0 0 360 26" aria-hidden="true"><path d="M4 21Q124 -8 354 13Q177 4 4 21Z"/></svg></span></h1>
+          <p>Write and share code snippets, notes, and plain text with anyone. Collaborate live with just a link.</p>
+          <form id="slugForm">
+            <div class="playground-entry">
+              <input id="slugInput" aria-label="Playground name" aria-describedby="slugError sharing-note"
+                placeholder="Enter playground name" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+              <button type="submit" class="btn btn-primary">Open <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
+            </div>
+            <div id="slugError" role="alert"></div>
+          </form>
+          <small id="sharing-note"><svg viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>No sign-up required · Anyone with the link can edit</small>
         </div>
-        <div class="hero-visual">
-          <div class="hero-stageshow" id="stageshow">
-            <div class="laptop-wrapper">
-              <div class="laptop-lid">
-                <div class="laptop-camera"></div>
-                <div class="laptop-screen">
-                  <div class="browser-chrome">
-                    <div class="browser-dots">
-                      <span class="editor-dot red"></span>
-                      <span class="editor-dot yellow"></span>
-                      <span class="editor-dot green"></span>
-                    </div>
-                    <div class="browser-url">
-                      <span class="url-lock">🔒</span>
-                      <span id="stageUrlText">textlo.onrender.com/start</span>
-                    </div>
-                    <span class="browser-status" id="stageStatusPill">Step 1 of 3</span>
-                  </div>
-
-                  <div class="laptop-viewport">
-                    <!-- Stage 1: Pick Any URL -->
-                    <div class="stage-panel active" data-panel="0">
-                      <div class="demo-center-card">
-                        <div class="demo-mini-label">Type any slug to start instantly</div>
-                        <div class="demo-slug-box">
-                          <span class="demo-slug-domain">textlo.onrender.com/</span>
-                          <span class="demo-slug-typed" id="stage1Typed"></span><span class="cursor"></span>
-                        </div>
-                        <div class="demo-flow-row">
-                          <span class="demo-pill">✓ No login needed</span>
-                          <span class="demo-arrow">→</span>
-                          <span class="demo-pill green">✓ Instant room</span>
-                        </div>
-                        <button type="button" onclick="openSlugModal(event)" class="btn btn-cta demo-try-btn">
-                          Try Your Own Slug →
-                        </button>
-                      </div>
-                    </div>
-
-                    <!-- Stage 2: Write & Save -->
-                    <div class="stage-panel" data-panel="1">
-                      <div class="demo-editor-toolbar">
-                        <div class="demo-tabs">
-                          <span class="demo-tab active">team-notes</span>
-                          <span class="demo-lang-pill">Plain Text</span>
-                        </div>
-                        <span class="demo-saved-pill" id="stage2SavedPill">● Auto-saved</span>
-                      </div>
-                      <div class="demo-code-area" id="stage2Lines"></div>
-                    </div>
-
-                    <!-- Stage 3: Share & Collaborate -->
-                    <div class="stage-panel" data-panel="2">
-                      <div class="demo-editor-toolbar">
-                        <div class="demo-collabs">
-                          <span class="collab-avatar you">You</span>
-                          <span class="collab-avatar peer">Alex</span>
-                          <span class="collab-typing" id="stage3TypingLabel">Alex is typing...</span>
-                        </div>
-                        <span class="demo-share-pill">🔗 Link Copied!</span>
-                      </div>
-                      <div class="demo-code-area" id="stage3Lines"></div>
-                    </div>
-                  </div>
+        <figure class="preview" aria-label="TextLo playground demo">
+          <svg class="rays" viewBox="0 0 60 60" aria-hidden="true"><path d="M8 28 12 5M24 34 45 12M32 48 55 43"/></svg>
+          <div class="laptop-lid">
+            <div class="laptop-screen">
+              <div class="bar">
+                <div class="lights"></div>
+                <span><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2m2 7a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg><b id="demo-url">textlo / start</b></span>
+                <button id="playback" aria-label="Pause demo">Ⅱ</button>
+              </div>
+              <div class="demo-body">
+                <div id="demo-start">
+                  <h3>Pick a playground URL</h3>
+                  <div class="demo-field">textlo / <strong id="demo-name" class="caret"></strong></div>
+                  <button class="btn btn-primary" data-create>Try your own URL →</button>
+                </div>
+                <div id="demo-editor" hidden>
+                  <div class="demo-status"><i class="dot"></i><span id="demo-state"></span></div>
+                  <pre id="demo-notes"></pre>
+                  <div class="pointer you">You</div>
+                  <div class="pointer alex" hidden>Alex</div>
                 </div>
               </div>
-              <div class="laptop-base">
-                <div class="laptop-notch"></div>
-              </div>
-            </div>
-
-            <div class="hero-step-pills">
-              <button type="button" class="hero-step-pill active" data-stage="0">
-                <span class="pill-num">01</span> Pick URL
-              </button>
-              <span class="step-arrow" aria-hidden="true">→</span>
-              <button type="button" class="hero-step-pill" data-stage="1">
-                <span class="pill-num">02</span> Write &amp; Save
-              </button>
-              <span class="step-arrow" aria-hidden="true">→</span>
-              <button type="button" class="hero-step-pill" data-stage="2">
-                <span class="pill-num">03</span> Live Share
-              </button>
             </div>
           </div>
-        </div>
+          <div class="laptop-base" aria-hidden="true"></div>
+          <figcaption aria-label="Demo steps">
+            <button aria-pressed="true"><b>01</b> Pick URL</button>
+            <button aria-pressed="false"><b>02</b> Write &amp; save</button>
+            <button aria-pressed="false"><b>03</b> Live share</button>
+          </figcaption>
+          <svg class="loop" viewBox="0 0 146 72" aria-hidden="true"><path stroke-dasharray="5 6" d="M3 16C42 80 100 54 77 32S41 89 137 19"/><path d="m119 18 20-3-5 19"/></svg>
+        </figure>
       </div>
-    </div>
-  </section>
+    </section>
 
   <section class="section" id="features">
     <div class="container">
       <div class="section-header">
-        <h2>Features</h2>
-        <p>Everything you need to share & collaborate</p>
+        <h2>Built for <span class="highlight">sharing<svg viewBox="0 0 360 26" aria-hidden="true"><path d="M4 21Q124 -8 354 13Q177 4 4 21Z"/></svg></span></h2>
       </div>
       <div class="features-grid">
         <div class="feature-card">
@@ -144,7 +88,7 @@
               <circle cx="9" cy="7" r="4"/>
             </svg>
           </div>
-          <h3>Real-Time</h3>
+          <h3>Live editing</h3>
           <p>Collaborate with anyone. See changes instantly as they type.</p>
         </div>
         <div class="feature-card">
@@ -154,7 +98,7 @@
               <line x1="2" y1="12" x2="22" y2="12"/>
             </svg>
           </div>
-          <h3>Share via URL</h3>
+          <h3>Share by link</h3>
           <p>Just share your link. Anyone can view or edit instantly.</p>
         </div>
         <div class="feature-card">
@@ -164,7 +108,7 @@
               <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
             </svg>
           </div>
-          <h3>Private</h3>
+          <h3>Private access · Pro</h3>
           <p>Keep content private & non-editable with Pro.</p>
         </div>
         <div class="feature-card">
@@ -184,7 +128,7 @@
             </svg>
           </div>
           <h3>Auto-Save</h3>
-          <p>Content saved automatically. Never lose work.</p>
+          <p>Your edits save automatically as you type.</p>
         </div>
         <div class="feature-card">
           <div class="feature-icon">
@@ -193,340 +137,70 @@
               <polyline points="12 6 12 12 16 14"/>
             </svg>
           </div>
-          <h3>No Expiry</h3>
-          <p>Pro: content stays until plan expires + 1 month.</p>
+          <h3>Extended storage · Pro</h3>
+          <p>Keep your work for a month after your plan ends.</p>
         </div>
       </div>
     </div>
   </section>
 
+  <section class="section" id="how">
+    <div class="container">
+      <div class="section-header">
+        <h2>From idea to <span class="highlight">shared link<svg viewBox="0 0 360 26" aria-hidden="true"><path d="M4 21Q124 -8 354 13Q177 4 4 21Z"/></svg></span></h2>
+      </div>
+      <ol class="roadmap">
+        <li><h3>Pick a name</h3><p><a href="#slugInput" data-create>Open a playground</a> and give it a name like team-notes.</p></li>
+        <li><h3>Start writing</h3><p>Paste a snippet or type a note. Select a language for syntax highlighting.</p></li>
+        <li><h3>Share the link</h3><p>Use Copy link and send it to a teammate to edit together.</p></li>
+      </ol>
+    </div>
+  </section>
   <section class="section" id="pricing">
     <div class="container">
       <div class="section-header">
-        <h2>Pricing</h2>
+        <h2>Simple <span class="highlight">pricing<svg viewBox="0 0 360 26" aria-hidden="true"><path d="M4 21Q124 -8 354 13Q177 4 4 21Z"/></svg></span></h2>
         <p>Choose the plan that fits your needs</p>
       </div>
-      <div class="pricing-grid">
-        <div class="pricing-card">
-          <h3>Free</h3>
-          <div class="price">$0<span>/mo</span></div>
-          <ul>
-            <li>Unlimited public stores</li>
-            <li>Real-time collaboration</li>
-            <li>Auto-delete after 1 month</li>
-            <li>All content public</li>
-          </ul>
-          <a href="/start" onclick="openSlugModal(event)" class="btn btn-outline" style="width:100%;justify-content:center;">Get Started</a>
-        </div>
-        <div class="pricing-card featured">
-          <h3>Pro</h3>
-          <div class="price">$5<span>/mo</span></div>
-          <ul>
-            <li>Everything in Free</li>
-            <li>Private stores</li>
-            <li>Non-editable mode</li>
-            <li>Keep until expiry + 1 month</li>
-          </ul>
-          <a href="#" onclick="showModal(event)" class="btn btn-cta" style="width:100%;justify-content:center;">Upgrade</a>
-        </div>
+      <div class="plan-comparison">
+        <table aria-label="Free and Pro plan comparison">
+          <thead>
+            <tr>
+              <th scope="col">Features</th>
+              <th scope="col">Free<div class="price">$0<span>/mo</span></div></th>
+              <th scope="col">Pro<div class="price">$5<span>/mo</span></div></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Public playgrounds</th><td>Unlimited</td><td>Unlimited</td></tr>
+            <tr><th scope="row">Real-time collaboration</th><td class="included">Yes</td><td class="included">Yes</td></tr>
+            <tr><th scope="row">Private playgrounds</th><td>No</td><td class="included">Yes</td></tr>
+            <tr><th scope="row">Read-only mode</th><td>No</td><td class="included">Yes</td></tr>
+            <tr><th scope="row">Content retention</th><td>1 month</td><td>Until 1 month after your plan ends</td></tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row">Choose a plan</th>
+              <td><a href="#slugInput" data-create class="btn btn-outline">Get started</a></td>
+              <td><button id="upgrade" class="btn btn-primary">Coming soon</button></td>
+            </tr>
+          </tfoot>
+        </table>
       </div>
     </div>
   </section>
 
-  <div id="modal" class="modal-overlay">
-    <div class="modal">
-      <h3>Coming Soon!</h3>
-      <p>This feature is under implementation. It will be available soon. For now, enjoy the free plan!</p>
-      <button onclick="closeModal()" class="btn btn-primary">Got it</button>
-    </div>
-  </div>
-
-  <div id="slugModal" class="modal-overlay">
-    <div class="modal">
-      <h3>Open Playground</h3>
-      <p>Enter a slug to create or jump into a playground.</p>
-      <form id="slugForm" novalidate>
-        <div class="slug-input-group">
-          <span class="slug-prefix">/</span>
-          <input id="slugInput" type="text" placeholder="my-cool-code" autocomplete="off" />
-        </div>
-        <div id="slugError" class="slug-error"></div>
-        <div class="modal-actions">
-          <button type="button" onclick="closeSlugModal()" class="btn btn-outline">Cancel</button>
-          <button type="submit" class="btn btn-cta">Go</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <footer>
-    <div class="container">
-      <a href="/" class="logo">
-        <img src="/favicon.svg" alt="TextLo Logo" width="22" height="22" style="border-radius: 4px;">
-        Text<span>Lo</span>
-      </a>
-      <div class="footer-links">
-        <a href="#privacy">Privacy</a>
-        <a href="#terms">Terms</a>
-        <a href="#contact">Contact</a>
-      </div>
-    </div>
+  </main>
+  <dialog id="modal" aria-labelledby="pro-title">
+    <h2 id="pro-title">Pro is coming soon</h2>
+    <p>While we work on Pro, you can share public playgrounds for free.</p>
+    <form method="dialog"><button class="btn btn-primary">Got it</button></form>
+  </dialog>
+  <footer class="container">
+    <a href="/" class="logo"><img src="/favicon.svg" alt="">TextLo</a>
+    <a href="#top">Back to top ↑</a>
   </footer>
-
-<script type="module" src="/js/auth.js"></script>
-  <script>
-    function showModal(e) {
-      e.preventDefault();
-      document.getElementById('modal').classList.add('show');
-    }
-    function closeModal() {
-      document.getElementById('modal').classList.remove('show');
-    }
-    document.getElementById('modal').addEventListener('click', (e) => {
-      if (e.target.classList.contains('modal-overlay')) {
-        closeModal();
-      }
-    });
-
-    const RESERVED_SLUGS = new Set(['login', 'register', 'start', 'dashboard', 'health', 'api', 'js', 'css', 'images', 'pages', 'socket.io']);
-    const slugModal = document.getElementById('slugModal');
-    const slugInput = document.getElementById('slugInput');
-    const slugError = document.getElementById('slugError');
-
-    function openSlugModal(e) {
-      e.preventDefault();
-      slugError.textContent = '';
-      slugModal.classList.add('show');
-      setTimeout(() => slugInput.focus(), 50);
-    }
-
-    function closeSlugModal() {
-      slugModal.classList.remove('show');
-    }
-
-    slugModal.addEventListener('click', (e) => {
-      if (e.target.classList.contains('modal-overlay')) {
-        closeSlugModal();
-      }
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && slugModal.classList.contains('show')) {
-        closeSlugModal();
-      }
-    });
-
-    document.getElementById('slugForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const raw = slugInput.value.trim();
-      if (!raw) {
-        slugError.textContent = 'Please enter a slug.';
-        return;
-      }
-      if (!/^[a-zA-Z0-9_-]+$/.test(raw)) {
-        slugError.textContent = 'Use only letters, numbers, hyphens, or underscores.';
-        return;
-      }
-      if (RESERVED_SLUGS.has(raw.toLowerCase())) {
-        slugError.textContent = 'That slug is reserved. Please choose another.';
-        return;
-      }
-      window.location.href = `/${encodeURIComponent(raw)}`;
-    });
-
-    // Interactive Laptop Stage Show with Typewriter Animation
-    (() => {
-      const stageshow = document.getElementById('stageshow');
-      const steps = Array.from(document.querySelectorAll('.hero-step-pill'));
-      const panels = Array.from(document.querySelectorAll('.stage-panel'));
-      const urlText = document.getElementById('stageUrlText');
-      const statusPill = document.getElementById('stageStatusPill');
-
-      const stage1Typed = document.getElementById('stage1Typed');
-      const stage2Lines = document.getElementById('stage2Lines');
-      const stage2SavedPill = document.getElementById('stage2SavedPill');
-      const stage3Lines = document.getElementById('stage3Lines');
-      const stage3TypingLabel = document.getElementById('stage3TypingLabel');
-
-      const stageMeta = [
-        { url: 'textlo.onrender.com/start', status: 'Step 1 of 3' },
-        { url: 'textlo.onrender.com/team-notes', status: 'Saved' },
-        { url: 'textlo.onrender.com/team-notes', status: '● 2 Online' }
-      ];
-
-      let currentStage = 0;
-      let stageTimer = null;
-      let typingTimers = [];
-
-      function clearTyping() {
-        typingTimers.forEach((id) => clearTimeout(id));
-        typingTimers = [];
-      }
-
-      function typeText(el, text, speed, onDone) {
-        let i = 0;
-        el.textContent = '';
-        function tick() {
-          if (i < text.length) {
-            el.textContent += text[i++];
-            typingTimers.push(setTimeout(tick, speed));
-          } else if (onDone) {
-            onDone();
-          }
-        }
-        tick();
-      }
-
-      function createEditorLine(num, isPeerLine) {
-        const line = document.createElement('div');
-        line.className = 'editor-line' + (isPeerLine ? ' demo-peer-line' : '');
-        const numSpan = document.createElement('span');
-        numSpan.className = 'editor-line-num';
-        numSpan.textContent = String(num);
-        const textSpan = document.createElement('span');
-        line.appendChild(numSpan);
-        line.appendChild(textSpan);
-        return { line, textSpan };
-      }
-
-      function typeLines(container, lines, speed, onDone) {
-        container.innerHTML = '';
-        const cursor = document.createElement('span');
-        cursor.className = 'cursor';
-        let lineIdx = 0;
-
-        function nextLine() {
-          if (lineIdx >= lines.length) {
-            if (onDone) onDone();
-            return;
-          }
-          const { text, color, tag, peer } = lines[lineIdx];
-          const { line, textSpan } = createEditorLine(lineIdx + 1, peer);
-          if (color) textSpan.style.color = color;
-          line.appendChild(cursor);
-          container.appendChild(line);
-
-          typeText(textSpan, text, speed, () => {
-            if (tag) {
-              const badge = document.createElement('span');
-              badge.className = 'peer-cursor-tag' + (peer ? ' peer' : '');
-              badge.textContent = tag;
-              line.insertBefore(badge, cursor);
-            }
-            lineIdx++;
-            typingTimers.push(setTimeout(nextLine, 140));
-          });
-        }
-        nextLine();
-      }
-
-      function playStageAnimation(index) {
-        clearTyping();
-
-        if (index === 0) {
-          stage1Typed.textContent = '';
-          typingTimers.push(setTimeout(() => {
-            typeText(stage1Typed, 'team-notes', 85);
-          }, 220));
-        } else if (index === 1) {
-          stage2SavedPill.textContent = '● Typing...';
-          typeLines(stage2Lines, [
-            { text: 'Quick Team Standup Notes', color: '#FBBF24' },
-            { text: '- Update landing page demo' },
-            { text: '- Share link: /team-notes', color: '#4ADE80' },
-            { text: '- Ready for review!' }
-          ], 26, () => {
-            stage2SavedPill.textContent = '● Auto-saved';
-          });
-        } else if (index === 2) {
-          stage3Lines.innerHTML = '';
-          const staticLines = [
-            { text: 'Quick Team Standup Notes', color: '#FBBF24' },
-            { text: '- Update landing page demo' },
-            { text: '- Share link: /team-notes', color: '#4ADE80', tag: 'You' }
-          ];
-          staticLines.forEach((item, idx) => {
-            const { line, textSpan } = createEditorLine(idx + 1, false);
-            if (item.color) textSpan.style.color = item.color;
-            textSpan.textContent = item.text;
-            if (item.tag) {
-              const badge = document.createElement('span');
-              badge.className = 'peer-cursor-tag';
-              badge.textContent = item.tag;
-              line.appendChild(badge);
-            }
-            stage3Lines.appendChild(line);
-          });
-
-          const { line: peerLine, textSpan: peerText } = createEditorLine(4, true);
-          const cursor = document.createElement('span');
-          cursor.className = 'cursor';
-          const peerBadge = document.createElement('span');
-          peerBadge.className = 'peer-cursor-tag peer';
-          peerBadge.textContent = 'Alex';
-          peerLine.appendChild(peerBadge);
-          peerLine.appendChild(cursor);
-          stage3Lines.appendChild(peerLine);
-
-          stage3TypingLabel.textContent = 'Alex is typing...';
-          typingTimers.push(setTimeout(() => {
-            typeText(peerText, '- Looks great! Joining now :)', 42, () => {
-              stage3TypingLabel.textContent = 'Synced just now';
-            });
-          }, 250));
-        }
-      }
-
-      function setStage(index) {
-        currentStage = index;
-        steps.forEach((step, i) => {
-          step.classList.toggle('active', i === index);
-        });
-        panels.forEach((panel, i) => {
-          panel.classList.toggle('active', i === index);
-        });
-        urlText.textContent = stageMeta[index].url;
-        statusPill.textContent = stageMeta[index].status;
-        statusPill.classList.toggle('live', index === 2);
-        playStageAnimation(index);
-      }
-
-      function startAutoPlay() {
-        stopAutoPlay();
-        stageTimer = setInterval(() => {
-          setStage((currentStage + 1) % steps.length);
-        }, 4200);
-      }
-
-      function stopAutoPlay() {
-        if (stageTimer) {
-          clearInterval(stageTimer);
-          stageTimer = null;
-        }
-      }
-
-      steps.forEach((step, i) => {
-        step.addEventListener('click', () => {
-          setStage(i);
-          startAutoPlay();
-        });
-      });
-
-      stageshow.addEventListener('mouseenter', stopAutoPlay);
-      stageshow.addEventListener('mouseleave', startAutoPlay);
-
-      setStage(0);
-      startAutoPlay();
-    })();
-    window.addEventListener('scroll', () => {
-      const nav = document.querySelector('nav');
-      if (window.scrollY > 20) {
-        nav.classList.add('scrolled');
-      } else {
-        nav.classList.remove('scrolled');
-      }
-    });
-  </script>
+  <script type="module" src="/js/auth.js"></script>
+  <script type="module" src="/js/home.js"></script>
 </body>
-
 </html>
