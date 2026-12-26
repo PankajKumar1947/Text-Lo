@@ -32,7 +32,7 @@ svg { vertical-align: middle }
 .logo { font-size: 27px; font-weight: 830; letter-spacing: -1.5px; gap: 8px }
 .logo img { width: 36px; height: auto }
 nav, footer { justify-content: space-between; min-height: 88px; font-weight: 590; font-size: 15px }
-.links { gap: 38px; margin-left: 6% }
+.links { gap: clamp(16px, 2.3vw, 34px); white-space: nowrap }
 .actions { gap: 15px }
 .btn, .user-avatar {
   display: inline-flex; gap: 10px; justify-content: center; padding: 0 23px;
@@ -143,11 +143,12 @@ figcaption button[aria-pressed="true"], figcaption button:hover { background: #f
 #features, #pricing { background: var(--surface) }
 .section-header { text-align: center; margin-bottom: 45px }
 .section h2 { font-size: clamp(36px,4vw,52px); margin-bottom: 14px }
-.features-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px }
-#features .features-grid { gap: 0; overflow: hidden }
-.feature-card { box-shadow: 1px 0 var(--line), 0 1px var(--line) }
-#features .features-grid { background: var(--paper); border-radius: 20px; border: 1px solid var(--line) }
-.feature-card { padding: 32px }
+.features-grid {
+  display: grid; grid-template-columns: repeat(3,1fr); overflow: hidden;
+  background: var(--paper); border-radius: 20px; border: 1px solid var(--line);
+}
+#use-cases .features-grid { background: var(--surface) }
+.feature-card { padding: 32px; box-shadow: 1px 0 var(--line), 0 1px var(--line) }
 .feature-icon {
   display: grid; place-items: center; width: 45px; height: 45px; background: #ffe5da; color: #d64414;
   border-radius: 14px; margin-bottom: 24px;
@@ -238,8 +239,6 @@ input { background: var(--surface); width: 100%; padding: 12px 15px; border: 1px
   .feature-card { padding: 24px }
 }
 @media(max-width:720px) {
-  nav { flex-wrap: wrap; padding: 15px 0 0; row-gap: 14px }
-  .links { order: 3; width: 100%; justify-content: center; gap: 8vw; font-size: 14px }
   .logo { font-size: 23px; gap: 5px }
   .logo img { width: 30px }
   .actions { gap: 8px }
@@ -309,19 +308,27 @@ input { background: var(--surface); width: 100%; padding: 12px 15px; border: 1px
 .theme-toggle:hover { color: var(--accent); border-color: currentColor }
 .theme-toggle svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
 [data-theme="light"] .sun, [data-theme="dark"] .moon { display: none }
-@media (max-width: 800px) {
-  nav .actions { gap: 5px }
-  nav .links { margin-left: 0; gap: 14px }
-  nav .theme-toggle { width: 36px; height: 36px }
-  nav #navAuth .btn { padding: 0 5px }
-}
-@media (max-width: 400px) {
-  nav .dark svg { display: none }
-  nav .dark { padding: 0 8px }
-  nav .logo { font-size: 21px }
-}
-@media (max-width: 350px) {
-  nav .theme-toggle { width: 32px; height: 32px }
-  nav .actions { gap: 2px }
-  nav .btn { font-size: 12px }
+
+.menu-toggle { display: none }
+#site-menu { display: contents }
+@media (max-width: 860px) {
+  nav.container { position: relative; z-index: 2; min-height: 66px }
+  .menu-toggle {
+    display: grid; place-items: center; width: 44px; height: 44px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+  }
+  .menu-toggle[aria-expanded="false"] path:last-child,
+  .menu-toggle[aria-expanded="true"] path:first-child,
+  .menu-toggle[aria-expanded="false"] + #site-menu { display: none }
+  #site-menu {
+    display: block; position: absolute; inset: 100% 0 auto; max-height: calc(100dvh - 78px); overflow-y: auto;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+    padding: 12px 16px 16px; box-shadow: var(--shadow), 0 14px 32px #0001;
+  }
+  #site-menu .links { flex-direction: column; align-items: stretch; gap: 0 }
+  #site-menu .links a { padding: 12px 8px; border-radius: 9px }
+  #site-menu .links a:hover { background: var(--paper) }
+  #site-menu .actions { gap: 8px; border-top: 1px solid var(--line); margin-top: 8px; padding-top: 14px }
+  #site-menu .dark { margin-left: auto; padding-inline: 12px }
+  #site-menu #navAuth { display: flex }
 }

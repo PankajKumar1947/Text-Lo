@@ -13,15 +13,24 @@
 <body>
   <nav class="container">
     <a href="/" class="logo"><img src="/favicon.svg" alt="">TextLo</a>
-    <div class="links">
-      <a href="#features">Features</a>
-      <a href="#how">How it works</a>
-      <a href="#pricing">Pricing</a>
-    </div>
-    <div class="actions">
-      <button type="button" class="theme-toggle" aria-label="Toggle theme"></button>
-      <div id="navAuth"></div>
-      <a href="#slugInput" data-create class="btn dark">Get started <svg viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
+    <button type="button" class="menu-toggle" aria-label="Navigation menu" aria-expanded="false" aria-controls="site-menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M3 5h18M3 12h18M3 19h18"/>
+        <path d="M5 5l14 14M5 19 19 5"/>
+      </svg>
+    </button>
+    <div id="site-menu">
+      <div class="links">
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#use-cases">Use cases</a>
+        <a href="#pricing">Pricing</a>
+      </div>
+      <div class="actions">
+        <button type="button" class="theme-toggle" aria-label="Toggle theme"></button>
+        <div id="navAuth"></div>
+        <a href="#slugInput" data-create class="btn dark">Get started <svg viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
+      </div>
     </div>
   </nav>
   <main>
@@ -156,6 +165,71 @@
       </ol>
     </div>
   </section>
+
+  <section class="section" id="use-cases" aria-labelledby="uses-title">
+    <div class="container">
+      <div class="section-header">
+        <h2 id="uses-title">Ways to use <span class="highlight">TextLo<svg viewBox="0 0 360 26" aria-hidden="true"><path d="M4 21Q124 -8 354 13Q177 4 4 21Z"/></svg></span></h2>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 6h8l2 4v6a6 6 0 0 1-12 0v-6zM9 6 7 3m8 3 2-3M3 7l3 3h12l3-3M3 14h3m12 0h3M3 21l4-3m10 0 4 3M12 10v11"/>
+            </svg>
+          </div>
+          <h3>Debug code together</h3>
+          <p>Share a snippet and its error message so a teammate can help you find the bug.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 5H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3M9 3h6v4H9zM8 12h8m-8 5h5"/>
+            </svg>
+          </div>
+          <h3>Take meeting notes</h3>
+          <p>Capture decisions, action items and deadlines together during a call.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-6 4v-4H2V5a2 2 0 0 1 2-2ZM9 8l-3 3 3 3m6-6 3 3-3 3"/>
+            </svg>
+          </div>
+          <h3>Run a coding interview</h3>
+          <p>Share a problem and follow along as the candidate writes and explains a solution.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 9l10-5 10 5-10 5zM6 11v6q6 5 12 0v-6M22 9v7"/>
+            </svg>
+          </div>
+          <h3>Teach a class</h3>
+          <p>Let students follow live edits, then give each group a playground to try a variation.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1M9 17v4m-4 0h7M15 9h7v12h-7z"/>
+            </svg>
+          </div>
+          <h3>Move text between devices</h3>
+          <p>Paste a list on your laptop and open the same playground on your phone.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 17c0-4-4-4-4-8a7 7 0 1 1 14 0c0 4-4 4-4 8zM10 21h4M12 17v-6m-3-2 3 2 3-2"/>
+            </svg>
+          </div>
+          <h3>Brainstorm ideas</h3>
+          <p>Collect ideas in one shared list, then group related suggestions as a team.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="pricing">
     <div class="container">
       <div class="section-header">

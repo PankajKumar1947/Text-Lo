@@ -1,3 +1,24 @@
+const navigation = document.querySelector('nav');
+const menuToggle = navigation.querySelector('.menu-toggle');
+const closeMenu = () => menuToggle.setAttribute('aria-expanded', 'false');
+
+menuToggle.addEventListener('click', () => {
+  menuToggle.setAttribute('aria-expanded', menuToggle.getAttribute('aria-expanded') !== 'true');
+});
+document.addEventListener('click', event => {
+  if (!navigation.contains(event.target) || event.target.closest('a')) closeMenu();
+});
+document.addEventListener('focusin', event => {
+  if (!navigation.contains(event.target)) closeMenu();
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+    closeMenu();
+    menuToggle.focus();
+  }
+});
+matchMedia('(max-width: 860px)').addEventListener('change', closeMenu);
+
 const reserved = new Set(['login', 'register', 'start', 'dashboard', 'health', 'api', 'js', 'css', 'images', 'pages', 'fonts', 'socket.io']);
 const input = document.querySelector('#slugInput');
 const error = document.querySelector('#slugError');
